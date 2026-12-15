@@ -27,8 +27,11 @@ using namespace std;
     unsigned char brushG = 255;
                           unsigned char brushB = 0;
                           int tool = 0;
-            bool waitingForSecondPoint = false;
-           Position startPos;
+           bool waitingForSecondPoint = false;
+Position startPos;
+                 int clickCount = 0;
+Position firstPoint;
+                    Position secondPoint;
     cout << "\n===== CS26B PAINT APPLICATION =====\n";
                       cout << "Hold LEFT mouse button: Paint\n";
     cout << "1: Yellow brush\n";
@@ -36,8 +39,9 @@ using namespace std;
                     cout << "3: Green brush\n";
     cout << "4: Blue brush\n";
     cout << "5: Black brush\n";
-    cout << "F: Freehand | L: Line | R: Rectangle | C: Circle\n";
-                      cout << "Q: Quit\n";
+  cout << "F: Freehand | L: Line | R: Rectangle | C: Circle\n";
+cout << "T: Triangle | E: Eraser\n";
+cout << "X: Clear Canvas\n";
     while (display(img, 60))
                      {
                         // Select freehand
@@ -69,6 +73,18 @@ if (is_key_pressed('C'))
     tool = 3;
     waitingForSecondPoint = false;
     cout << "Circle selected\n";
+}
+if (is_key_pressed('T')) {
+    tool = 4;
+    waitingForSecondPoint = false;
+    clickCount = 0;
+    cout << "Triangle selected\n";
+}
+if (is_key_pressed('E')) {
+    tool = 5;
+    waitingForSecondPoint = false;
+    clickCount = 0;
+    cout << "Eraser selected\n";
 }
         // Select yellow
                     if (is_key_pressed('1'))
@@ -110,6 +126,26 @@ if (is_key_pressed('C'))
     brushB = 0;
                      cout << "Black selected\n";
         }
+        // Clear canvas
+if (is_key_pressed('X'))
+{
+    int y = 0;          
+             while (y < img.H)
+                      {
+        int x = 0;
+                         while (x < img.W)
+        {
+                              img.pic[y][x][0] = 30;
+            img.pic[y][x][1] = 120;
+            img.pic[y][x][2] = 220;
+
+            x++;
+        }
+
+                      y++;
+    }
+    cout << "Canvas cleared\n";
+}
         // Quit application
                    if (is_key_pressed('Q'))
         {
@@ -117,7 +153,7 @@ if (is_key_pressed('C'))
         }
         // Paint using selected colour
                           // Freehand drawing
-if (tool == 0 && is_mouse_left_down())
+if ((tool == 0 || tool == 5) && is_mouse_left_down())
 {
     Position pos = get_mouse_pos();
 
@@ -135,9 +171,16 @@ if (tool == 0 && is_mouse_left_down())
             if (px >= 0 && px < img.W &&
                 py >= 0 && py < img.H)
             {
-                img.pic[py][px][0] = brushR;
-                img.pic[py][px][1] = brushG;
-                img.pic[py][px][2] = brushB;
+              if (tool == 5) {
+    img.pic[py][px][0] = 30;
+    img.pic[py][px][1] = 120;
+    img.pic[py][px][2] = 220;
+}
+else {
+    img.pic[py][px][0] = brushR;
+    img.pic[py][px][1] = brushG;
+    img.pic[py][px][2] = brushB;
+}
             }
 
             dx++;
@@ -148,55 +191,66 @@ if (tool == 0 && is_mouse_left_down())
 }
 
 // Line, rectangle and circle drawing
-if (tool != 0 && is_mouse_left_pressed())
-{
-               Position pos = get_mouse_pos();
-    if (!waitingForSecondPoint)
-    {
-        startPos = pos;
-                   waitingForSecondPoint = true;
-    }
-    else
-    {
-        if (tool == 1)
-        {
-                          line(img, startPos.x, startPos.y,
-                 pos.x, pos.y, brushR, brushG, brushB);
-        }        
-        else if (tool == 2)
-        {
-            int x1 = startPos.x;
-            int y1 = startPos.y;
-            int x2 = pos.x;
-            int y2 = pos.y;
-            // Ensure coordinates are in the correct order
-                             if (x1 > x2)
-            {
-        int temp = x1;
-                x1 = x2;
-                       x2 = temp;
-            }
-            if (y1 > y2)
-            {
-                int temp = y1;
-                y1 = y2;
-                y2 = temp;
-                         }
+// Triangle: click three points
+if (tool == 4 && is_mouse_left_pressed()) {
+    Position pos = get_mouse_pos();
 
-            rectangle(img, x1, y1, x2, y2,
-                                  brushR, brushG, brushB);
-                 }
-              else if (tool == 3)
-        {
-            int dx = pos.x - startPos.x;
-                       int dy = pos.y - startPos.y;
-            int radius = sqrt(dx * dx + dy * dy);
-  circle(img, startPos.x, startPos.y,
-                   radius, brushR, brushG, brushB);
+    if (clickCount == 0) {
+        firstPoint = pos;
+        clickCount++;
+    }
+    else if (clickCount == 1) {
+        secondPoint = pos;
+        clickCount++;
+    }
+    else {
+        triangle(img,
+                 firstPoint.x, firstPoint.y,
+                 secondPoint.x, secondPoint.y,
+                 pos.x, pos.y,
+                 brushR, brushG, brushB);
+
+        clickCount = 0;
+    }
+}
+
+// Other shapes: click first point then second point
+              if (tool >= 1 && tool <= 3 && is_mouse_left_pressed())
+               {
+  Position pos = get_mouse_pos();
+                if (!waitingForSecondPoint) 
+                {
+                        startPos = pos;
+                             waitingForSecondPoint = true;
+    }
+                   else
+                    {
+                    
+                        if (tool == 1)
+                         {
+      line(img, startPos.x, startPos.y,
+                              pos.x, pos.y, brushR, brushG, brushB);
         }
-                  waitingForSecondPoint = false;
-                    }
+                                       else if (tool == 2) {
+      int x1 = startPos.x, y1 = startPos.y;
+            int x2 = pos.x, y2 = pos.y;
+                             if (x1 > x2) { int temp=x1; x1=x2; x2=temp; }
+            if (y1 > y2) { int temp=y1; y1=y2; y2=temp; }
+                               rectangle(img, x1, y1, x2, y2,
+                      brushR, brushG, brushB);
+          }
+                           else if (tool == 3)
+                            {
+                           int dx = pos.x - startPos.x;
+            int dy = pos.y - startPos.y;
+            int radius = sqrt(dx * dx + dy * dy);
+                                 circle(img, startPos.x, startPos.y, radius,
+                   brushR, brushG, brushB);
+        }
+        waitingForSecondPoint = false;
+                }
 }
                      }
-    return 0;
-}
+return 0;
+                     }
+                    

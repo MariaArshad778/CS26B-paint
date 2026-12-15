@@ -44,6 +44,7 @@ cout << "T: Triangle | E: Eraser\n";
 cout << "X: Clear Canvas\n";
 cout << "G: Grayscale Filter | V: Red Filter\n";
 cout << "I: Tint Filter\n";
+cout << "B: Border | N: Frame\n";
     while (display(img, 60))
                      {
                         // Select freehand
@@ -165,6 +166,19 @@ if (is_key_pressed('X'))
                       y++;
     }
     cout << "Canvas cleared\n";
+}
+// Apply border
+if (is_key_pressed('B'))
+{
+    border(img, 8, brushR, brushG, brushB);
+    cout << "Border applied\n";
+}
+
+// Apply frame
+if (is_key_pressed('N'))
+{
+    frame(img, 8, brushR, brushG, brushB);
+    cout << "Frame applied\n";
 }
         // Quit application
                    if (is_key_pressed('Q'))

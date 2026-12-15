@@ -26,6 +26,7 @@ using namespace std;
              unsigned char brushR = 255;
     unsigned char brushG = 255;
                           unsigned char brushB = 0;
+                          int brushSize = 5;
                           int tool = 0;
            bool waitingForSecondPoint = false;
 Position startPos;
@@ -49,6 +50,7 @@ cout << "M: Mirror Image\n";
 cout << "K: Crop\n";
 cout << "S: Scale (50%)\n";
 cout << "H: Stretch (2x)\n";
+cout << "U: Change Brush Size\n";
     while (display(img, 60))
                      {
                         // Select freehand
@@ -73,6 +75,11 @@ if (is_key_pressed('H'))
 {
     stretch(img, 2, 2);
     cout << "Stretch applied\n";
+}
+if (is_key_pressed('U'))
+{
+    brushSize = read_number();
+    cout << "Brush size updated to " << brushSize << endl;
 }
 // Apply mirror
 if (is_key_pressed('M'))
@@ -217,13 +224,15 @@ if ((tool == 0 || tool == 5) && is_mouse_left_down())
 {
     Position pos = get_mouse_pos();
 
-    int dy = -2;
+   int halfSize = brushSize / 2;
 
-    while (dy <= 2)
-    {
-        int dx = -2;
+int dy = -halfSize;
 
-        while (dx <= 2)
+while (dy <= halfSize)
+{
+    int dx = -halfSize;
+
+    while (dx <= halfSize)
         {
             int px = pos.x + dx;
             int py = pos.y + dy;

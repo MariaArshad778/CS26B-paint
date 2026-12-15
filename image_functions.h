@@ -1,3 +1,5 @@
+#include <iostream>
+using namespace std;
 #include <cmath>
 #include <cstdlib>
 #include <cstdlib>
@@ -430,5 +432,17 @@ img.pic[y][x][1] = g;
         }
                            y++;
                       }
+}
+int read_number()
+{
+             int number;
+    cout << "Enter brush size (1-30): ";
+    cin >> number;
+                        while (number < 1 || number > 30)
+    {
+                      cout << "Enter a number between 1 and 30: ";
+        cin >> number;
+                     }
+    return number;
 }
 #endif

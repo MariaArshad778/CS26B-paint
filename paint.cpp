@@ -1,79 +1,110 @@
+
 #include "image_functions.h"
 #include "picture.h"
-#include "helper.h"
+    #include "helper.h"
 #include <iostream>
 using namespace std;
-
-Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
-
-int main() {
+ Picture img;
+            int main()
+{
     img.W = 400;
-    img.H = 300;
-
+                 img.H = 300;
     int y = 0;
-    while (y < img.H) {
+                 while (y < img.H)
+              {
         int x = 0;
-        while (x < img.W) {
+                while (x < img.W)
+        {
             img.pic[y][x][0] = 30;
-            img.pic[y][x][1] = 120;
+                  img.pic[y][x][1] = 120;
             img.pic[y][x][2] = 220;
-            x++;
-        }
+                  x++;
+                   }
         y++;
     }
-
-    cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
-frame(img, 5, 255, 0, 0);
-    while (display(img, 60)) {
-        // is_key_pressed: true only ONCE per key press
-        if (is_key_pressed('Q')) {
-            close_display();   // display() returns false next time, so the loop ends
+             unsigned char brushR = 255;
+    unsigned char brushG = 255;
+                          unsigned char brushB = 0;
+    cout << "\n===== CS26B PAINT APPLICATION =====\n";
+                      cout << "Hold LEFT mouse button: Paint\n";
+    cout << "1: Yellow brush\n";
+    cout << "2: Red brush\n";
+                    cout << "3: Green brush\n";
+    cout << "4: Blue brush\n";
+    cout << "5: Black brush\n";
+                      cout << "Q: Quit\n";
+    while (display(img, 60))
+                     {
+        // Select yellow
+                    if (is_key_pressed('1'))
+        {
+            brushR = 255;
+                      brushG = 255;
+            brushB = 0;
+            cout << "Yellow selected\n";
+                           }
+        // Select red
+        if (is_key_pressed('2'))
+                       {
+            brushR = 255;
+                          brushG = 0;
+            brushB = 0;
+            cout << "Red selected\n";
         }
-
-        // is_mouse_left_pressed: true only in the one frame the button goes down
-        if (is_mouse_left_pressed()) {
-            Position pos = get_mouse_pos();
-            cout << "Clicked at " << pos.x << ", " << pos.y
-                << " after " << get_time() << " seconds\n";
+        // Select green
+                      if (is_key_pressed('3'))
+        {
+                          brushR = 0;
+            brushG = 255;
+            brushB = 0;
+                               cout << "Green selected\n";
         }
-
-        // is_mouse_left_down: true in EVERY frame while the button is held
-        if (is_mouse_left_down()) {
-            Position pos = get_mouse_pos();
-
-            // 5x5 patch (25 pixels around cursor), clamped to image bounds
+        // Select blue
+                        if (is_key_pressed('4'))
+        {
+            brushR = 0;
+                           brushG = 0;
+            brushB = 255;
+                      cout << "Blue selected\n";
+        }
+        // Select black
+        if (is_key_pressed('5'))
+                     {
+            brushR = 0;
+            brushG = 0;
+    brushB = 0;
+                     cout << "Black selected\n";
+        }
+        // Quit application
+                   if (is_key_pressed('Q'))
+        {
+            close_display();
+        }
+        // Paint using selected colour
+                         if (is_mouse_left_down())
+                          {
+      Position pos = get_mouse_pos();
             int dy = -2;
-            while (dy <= 2) {
+                         while (dy <= 2)
+            {
                 int dx = -2;
-                while (dx <= 2) {
-                    int px = pos.x + dx;
-                    int py = pos.y + dy;
-                    if (px >= 0 && px < img.W && py >= 0 && py < img.H) {
-                        img.pic[py][px][0] = 255;
-                        img.pic[py][px][1] = 255;
-                        img.pic[py][px][2] = 0;
-                    }
+
+                while (dx <= 2)
+                {
+                                int px = pos.x + dx;
+      int py = pos.y + dy;
+                    if (px >= 0 && px < img.W &&
+      py >= 0 && py < img.H)
+                    {
+                        img.pic[py][px][0] = brushR;
+img.pic[py][px][1] = brushG;
+                                    img.pic[py][px][2] = brushB;
+                    }           
                     dx++;
                 }
                 dy++;
-            }
+                        }
         }
-    }
-
+                      }
     return 0;
 }
-
-
-/*
-Build and run on Windows (in the w64devkit terminal that comes with the raylib installer):
-g++ paint.cpp helper.cpp -o paint_app.exe -IC:/raylib/raylib/src -LC:/raylib/raylib/src -lraylib -lopengl32 -lgdi32 -lwinmm
-./paint_app.exe
-
-Build and run on macOS:
-g++ -std=c++17 paint.cpp helper.cpp -o paint_app -I$(brew --prefix)/include -L$(brew --prefix)/lib -lraylib
-./paint_app
-
-Build and run on Linux:
-g++ -std=c++17 -O2 paint.cpp helper.cpp -o paint_app -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
-./paint_app
-*/

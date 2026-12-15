@@ -398,4 +398,37 @@ img.pic[y][x][1] = g;
         y++;
                         }
 }
+                  void frame(Picture &img, int thickness,
+      unsigned char r, unsigned char g, unsigned char b)
+               {
+                    if (thickness <= 0 || thickness * 2 >= img.W ||
+        thickness * 2 >= img.H)
+                              return;
+    int y = 0;
+    while (y < img.H)
+                          {
+        int x = 0;
+                            while (x < img.W)
+        {
+            if (x < thickness || x >= img.W - thickness ||
+                                   y < thickness || y >= img.H - thickness)
+            {
+                                  img.pic[y][x][0] = r;
+  img.pic[y][x][1] = g;
+                img.pic[y][x][2] = b;
+                         }
+   else if (x < thickness * 2 ||
+                     x >= img.W - thickness * 2 ||
+                                     y < thickness * 2 ||
+             y >= img.H - thickness * 2)
+            {
+                                        img.pic[y][x][0] = r;
+                img.pic[y][x][1] = g;
+        img.pic[y][x][2] = b;
+               }
+                                     x++;
+        }
+                           y++;
+                      }
+}
 #endif

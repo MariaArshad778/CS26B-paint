@@ -23,7 +23,7 @@ int main() {
     }
 
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
-border(img, 10, 255, 0, 0);
+frame(img, 5, 255, 0, 0);
     while (display(img, 60)) {
         // is_key_pressed: true only ONCE per key press
         if (is_key_pressed('Q')) {

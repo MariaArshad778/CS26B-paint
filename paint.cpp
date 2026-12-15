@@ -42,9 +42,29 @@ Position firstPoint;
   cout << "F: Freehand | L: Line | R: Rectangle | C: Circle\n";
 cout << "T: Triangle | E: Eraser\n";
 cout << "X: Clear Canvas\n";
+cout << "G: Grayscale Filter | V: Red Filter\n";
+cout << "I: Tint Filter\n";
     while (display(img, 60))
                      {
                         // Select freehand
+                        // Apply grayscale filter
+if (is_key_pressed('G'))
+{
+    grey(img);
+    cout << "Grayscale filter applied\n";
+}
+// Apply red filter
+if (is_key_pressed('V'))
+{
+    red(img);
+    cout << "Red filter applied\n";
+}
+// Apply tint
+if (is_key_pressed('I'))
+{
+    tint(img, 30, 0, 40);
+    cout << "Tint applied\n";
+}
 if (is_key_pressed('F'))
 {
     tool = 0;

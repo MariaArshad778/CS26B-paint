@@ -21,7 +21,9 @@ int main() {
         }
         y++;
     }
- triangle(img, 200, 30, 80, 230, 320, 230, 255, 0, 0);
+int xPoints[5] = {100, 200, 300, 250, 150};
+int yPoints[5] = {100, 50, 100, 200, 200};
+shape(img, xPoints, yPoints, 5, 255, 0, 0);
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
 
     while (display(img, 60)) {

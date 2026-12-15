@@ -1,3 +1,5 @@
+#include <cmath>
+#include <cstdlib>
 #include <cstdlib>
 #ifndef IMAGE_FUNCTIONS_H
 #define IMAGE_FUNCTIONS_H
@@ -136,6 +138,38 @@ img.pic[py][px][2] = b;
             {
     line(img, x1, y1, x2, y2, r, g, b);
               line(img, x2, y2, x3, y3, r, g, b);
-         line(img, x3, y3, x1, y1, r, g, b);
+                          line(img, x3, y3, x1, y1, r, g, b);
 }
+            void arc(Picture &img, int cx, int cy, int radius,
+         int startAngle, int endAngle,
+         unsigned char r, unsigned char g, unsigned char b)
+                      {
+ const double PI = 3.14159265;
+                   int angle = startAngle;
+             while (angle <= endAngle)
+         {
+                    double rad = angle * PI / 180.0;
+        int x = cx + radius * cos(rad);
+                   int y = cy + radius * sin(rad);
+                   if (x >= 0 && x < img.W && y >= 0 && y < img.H)
+ {
+            img.pic[y][x][0] = r;
+                       img.pic[y][x][1] = g;
+                       img.pic[y][x][2] = b;
+        }
+  angle++;
+               }
+    }
+       void shape(Picture &img, int x[], int y[], int points,
+ unsigned char r, unsigned char g, unsigned char b)
+              {
+    int i = 0;
+                 while (i < points - 1)
+              {
+ line(img, x[i], y[i], x[i + 1], y[i + 1], r, g, b);
+        i++;
+              }
+            line(img, x[points - 1], y[points - 1],
+    x[0], y[0], r, g, b);
+               }
 #endif

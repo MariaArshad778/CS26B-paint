@@ -45,6 +45,10 @@ cout << "X: Clear Canvas\n";
 cout << "G: Grayscale Filter | V: Red Filter\n";
 cout << "I: Tint Filter\n";
 cout << "B: Border | N: Frame\n";
+cout << "M: Mirror Image\n";
+cout << "K: Crop\n";
+cout << "S: Scale (50%)\n";
+cout << "H: Stretch (2x)\n";
     while (display(img, 60))
                      {
                         // Select freehand
@@ -59,6 +63,28 @@ if (is_key_pressed('V'))
 {
     red(img);
     cout << "Red filter applied\n";
+}
+if (is_key_pressed('S'))
+{
+    scale(img, img.W / 2, img.H / 2);
+    cout << "Scale applied\n";
+}
+if (is_key_pressed('H'))
+{
+    stretch(img, 2, 2);
+    cout << "Stretch applied\n";
+}
+// Apply mirror
+if (is_key_pressed('M'))
+{
+    mirror(img);
+    cout << "Mirror applied\n";
+}
+if (is_key_pressed('K'))
+{
+    tool = 6;
+    waitingForSecondPoint = false;
+    cout << "Crop selected\n";
 }
 // Apply tint
 if (is_key_pressed('I'))
@@ -283,6 +309,38 @@ if (tool == 4 && is_mouse_left_pressed()) {
         }
         waitingForSecondPoint = false;
                 }
+            }
+                // Crop: select two opposite corners
+if (tool == 6 && is_mouse_left_pressed())
+{
+    Position pos = get_mouse_pos();
+
+    if (!waitingForSecondPoint)
+    {
+        startPos = pos;
+        waitingForSecondPoint = true;
+    }
+    else
+    {
+        int x1 = startPos.x;
+        int y1 = startPos.y;
+        int x2 = pos.x;
+        int y2 = pos.y;
+
+        if (x1 > x2) { int temp = x1; x1 = x2; x2 = temp; }
+        if (y1 > y2) { int temp = y1; y1 = y2; y2 = temp; }
+
+        int newW = x2 - x1 + 1;
+        int newH = y2 - y1 + 1;
+
+        crop(img, x1, y1, newW, newH);
+
+        waitingForSecondPoint = false;
+        tool = 0;
+
+        cout << "Crop applied\n";
+    }
+
 }
                      }
 return 0;

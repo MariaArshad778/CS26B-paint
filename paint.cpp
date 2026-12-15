@@ -1,3 +1,4 @@
+#include "image_functions.h"
 #include "picture.h"
 #include "helper.h"
 #include <iostream>
@@ -20,7 +21,7 @@ int main() {
         }
         y++;
     }
-
+    line(img, 20, 20, 300, 200, 255, 0, 0);
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
 
     while (display(img, 60)) {

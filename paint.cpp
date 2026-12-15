@@ -21,7 +21,7 @@ int main() {
         }
         y++;
     }
-    line(img, 20, 20, 300, 200, 255, 0, 0);
+ triangle(img, 200, 30, 80, 230, 320, 230, 255, 0, 0);
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
 
     while (display(img, 60)) {

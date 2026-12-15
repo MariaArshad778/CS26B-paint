@@ -85,5 +85,57 @@ void line(Picture &img, int x1, int y1, int x2, int y2,
         }
               i++;
                       }
+     }
+void rectangle(Picture &img, int x1, int y1, int x2, int y2,
+                 unsigned char r, unsigned char g, unsigned char b)
+        {
+    int x = x1;
+              while (x <= x2)
+ {
+          line(img, x, y1, x, y1, r, g, b);
+            line(img, x, y2, x, y2, r, g, b);
+  x++;
+           }
+   int y = y1;
+             while (y <= y2)
+                {
+                     line(img, x1, y, x1, y, r, g, b);
+            line(img, x2, y, x2, y, r, g, b);
+  y++;
+         }
+        }
+          void circle(Picture &img, int cx, int cy, int radius,
+                unsigned char r, unsigned char g, unsigned char b)
+            {
+    int y = -radius;
+            while (y <= radius)
+               {
+                 int x = -radius;
+        while (x <= radius)
+                   {
+       if (x * x + y * y <= radius * radius)
+            {
+                         int px = cx + x;
+                      int py = cy + y;
+                if (px >= 0 && px < img.W &&
+                    py >= 0 && py < img.H)
+                {
+                img.pic[py][px][0] = r;
+            img.pic[py][px][1] = g;
+img.pic[py][px][2] = b;
+                  }
+          }
+            x++;
+   }
+                    y++;
+        }
+}
+            void triangle(Picture &img, int x1, int y1,
+      int x2, int y2, int x3, int y3,
+                  unsigned char r, unsigned char g, unsigned char b)
+            {
+    line(img, x1, y1, x2, y2, r, g, b);
+              line(img, x2, y2, x3, y3, r, g, b);
+         line(img, x3, y3, x1, y1, r, g, b);
 }
 #endif

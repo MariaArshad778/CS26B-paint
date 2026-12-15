@@ -21,11 +21,9 @@ int main() {
         }
         y++;
     }
-int xPoints[5] = {100, 200, 300, 250, 150};
-int yPoints[5] = {100, 50, 100, 200, 200};
-shape(img, xPoints, yPoints, 5, 255, 0, 0);
-    cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
 
+    cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
+border(img, 10, 255, 0, 0);
     while (display(img, 60)) {
         // is_key_pressed: true only ONCE per key press
         if (is_key_pressed('Q')) {

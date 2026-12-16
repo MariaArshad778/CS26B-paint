@@ -445,4 +445,25 @@ int read_number()
                      }
     return number;
 }
+           int read_rgb_value()
+          {
+              int value;
+                    cout << "Enter RGB value (0-255): ";
+    cin >> value;
+    while (value < 0 || value > 255)
+                   {
+        cout << "Invalid value. Enter a number between 0 and 255: ";
+                           cin >> value;
+    }
+        return value;
+                    }
+                    void custom_colour(unsigned char &r, unsigned char &g, unsigned char &b)
+                    {
+           cout << "Enter RED value: ";
+    r = read_rgb_value();
+                     cout << "Enter GREEN value: ";
+          g = read_rgb_value();
+                 cout << "Enter BLUE value: ";
+    b = read_rgb_value();
+        }
 #endif

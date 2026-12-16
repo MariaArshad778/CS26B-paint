@@ -51,6 +51,7 @@ cout << "K: Crop\n";
 cout << "S: Scale (50%)\n";
 cout << "H: Stretch (2x)\n";
 cout << "U: Change Brush Size\n";
+cout << "P: Custom RGB Colour" << endl;
     while (display(img, 60))
                      {
                         // Select freehand
@@ -139,6 +140,19 @@ if (is_key_pressed('E')) {
     waitingForSecondPoint = false;
     clickCount = 0;
     cout << "Eraser selected\n";
+}
+if (is_key_pressed('U'))
+{
+    brushSize = read_number();
+}
+if (is_key_pressed('P'))
+{
+    custom_colour(brushR, brushG, brushB);
+
+    cout << "Custom colour selected: R = "
+         << (int)brushR << ", G = "
+         << (int)brushG << ", B = "
+         << (int)brushB << endl;
 }
         // Select yellow
                     if (is_key_pressed('1'))
